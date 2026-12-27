@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": 1,
+      "const": 2,
       "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
     },
     "last_update": {
@@ -58,10 +58,9 @@
           "product_name",
           "currency",
           "rate_percent",
-          "term",
+          "term_months",
+          "term_days",
           "term_type",
-          "term_value",
-          "term_unit",
           "balance_band",
           "conditions",
           "valid_from",
@@ -72,7 +71,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "description": "Unique ID of the record in one release: offer_id and term.",
+            "description": "Unique ID of the record in one release. Do not read the term from it.",
             "pattern": "^[0-9a-f]{16}:[A-Z0-9-]+$"
           },
           "offer_id": {
@@ -118,10 +117,21 @@
             "maximum": 100,
             "description": "Gross nominal annual rate in percent. 4.25 means 4.25% a year."
           },
-          "term": {
-            "type": "string",
-            "description": "Term code: 3M, 90D, 1W, 6M-12M, ON, FLEX or UNSPECIFIED.",
-            "pattern": "^[A-Z0-9-]+$"
+          "term_months": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0,
+            "description": "Length of a fixed term in months, for example 13. A term in days or weeks is converted: 90 days = 3, 365 days = 12, 7 days = 0.23. Null when there is no fixed term."
+          },
+          "term_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Exact days, only when the bank states the term in days or weeks."
           },
           "term_type": {
             "enum": [
@@ -131,24 +141,7 @@
               "flexible",
               "unspecified"
             ],
-            "description": "Kind of term."
-          },
-          "term_value": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1,
-            "description": "Length of a fixed term. Null for the other term types."
-          },
-          "term_unit": {
-            "enum": [
-              "day",
-              "week",
-              "month",
-              null
-            ],
-            "description": "Unit of term_value."
+            "description": "fixed: term_months has the length. The other types have no term_months."
           },
           "balance_band": {
             "type": [

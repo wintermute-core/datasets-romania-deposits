@@ -36,7 +36,7 @@ curl -s $BASE/last_update.json | jq -r .last_update
 
 # The five highest 12-month RON rates for individuals
 curl -s $BASE/data/persoana-fizica.json | jq -r '
-  [.records[] | select(.currency == "RON" and .product_type == "term" and .term == "12M")]
+  [.records[] | select(.currency == "RON" and .product_type == "term" and .term_months == 12)]
   | sort_by(-.rate_percent) | .[:5][] | [.rate_percent, .bank_name, .product_name, .conditions] | @tsv'
 ```
 
@@ -48,7 +48,7 @@ BASE = "https://raw.githubusercontent.com/wintermute-core/datasets-romania-depos
 data = json.load(urlopen(f"{BASE}/data/persoana-juridica.json"))
 print(data["last_update"], data["count"])
 for r in data["records"]:
-    if r["currency"] == "EUR" and r["term"] == "6M":
+    if r["currency"] == "EUR" and r["term_months"] == 6:
         print(r["bank_name"], r["rate_percent"], r["conditions"])
 ```
 
@@ -58,7 +58,7 @@ for r in data["records"]:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | integer | Version of the format, now `1` |
+| `schema_version` | integer | Version of the format, now `2` |
 | `last_update` | string | UTC time when the rates were read from the bank sites, ISO 8601 |
 | `country` | string | `RO` |
 | `customer_types` | string[] | Customer types in the file |
@@ -72,7 +72,7 @@ One record is one rate: one offer of one bank for one term.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `id` | string | Unique in one release: `offer_id:term` |
+| `id` | string | Unique in one release. Do not read the term from it |
 | `offer_id` | string | Groups the terms of one offer. It can change when the bank changes the text of the offer. |
 | `bank_id` | string | Stable key of the bank, for example `banca-transilvania` |
 | `bank_name` | string | Name of the bank |
@@ -81,10 +81,9 @@ One record is one rate: one offer of one bank for one term.
 | `product_name` | string | Product name from the bank, in Romanian |
 | `currency` | string | ISO 4217 code, for example `RON`, `EUR`, `USD` |
 | `rate_percent` | number | Gross nominal annual rate. `4.25` means 4.25% a year, before tax. |
-| `term` | string | Term code, see below |
+| `term_months` | number or null | Length of the term in months, for example `13`. `null` when there is no fixed term |
+| `term_days` | integer or null | Exact days, only when the bank states the term in days or weeks |
 | `term_type` | string | `fixed`, `range`, `overnight`, `flexible` or `unspecified` |
-| `term_value` | integer or null | Length of a fixed term, for example `12` |
-| `term_unit` | string or null | `day`, `week` or `month` |
 | `balance_band` | string or null | Balance tier as the bank prints it |
 | `conditions` | string or null | Conditions from the bank, in Romanian |
 | `valid_from` | string or null | First day of the offer, `YYYY-MM-DD` |
@@ -92,17 +91,20 @@ One record is one rate: one offer of one bank for one term.
 | `details` | object | Short English notes: `eligibility`, `channel`, `amount`, `rate_type`, `payout`, `top_ups`, `withdrawal`, `renewal`, `fees`. Each one is a string or null. |
 | `source_url` | string | Bank page or document with the rate |
 
-### Term codes
+### Terms
 
-| Code | Meaning |
-|---|---|
-| `1M`, `3M`, `12M` | Months. One year is `12M`. |
-| `30D`, `90D` | Days. `90D` is not the same as `3M`. |
-| `1W` | Weeks |
-| `6M-12M` | A range of terms |
-| `ON` | Overnight |
-| `FLEX` | No fixed term |
-| `UNSPECIFIED` | The bank document does not state the term |
+`term_months` is always a number of months, so you can filter and sort on it. One year is `12`.
+Some banks state the term in days. `term_months` then has the nearest usual length, and `term_days` has the exact days:
+
+| Term at the bank | `term_months` | `term_days` |
+|---|---|---|
+| 13 months | `13` | `null` |
+| 90 days | `3` | `90` |
+| 365 days | `12` | `365` |
+| 7 days | `0.23` | `7` |
+
+`term_months` is `null` when `term_type` is not `fixed`: `flexible` (no fixed term), `overnight`, `unspecified` (the bank
+document does not state the term) or `range` (the limits are in `conditions`).
 
 ### last_update.json
 

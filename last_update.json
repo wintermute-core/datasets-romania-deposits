@@ -1,9 +1,9 @@
 {
-  "schema_version": 1,
-  "last_update": "2026-12-27T01:43:26Z",
+  "schema_version": 2,
+  "last_update": "2026-12-27T05:07:58Z",
   "records": {
-    "total": 1020,
-    "persoana_fizica": 587,
+    "total": 1132,
+    "persoana_fizica": 699,
     "persoana_juridica": 433
   },
   "banks": [
@@ -38,19 +38,19 @@
   ],
   "files": {
     "data/deposits.json": {
-      "records": 1020,
-      "bytes": 1149951,
-      "sha256": "a84f680d1b5d375b494d25d0e1a1e208b18f5ca438959f7528ed6b1d10e2ab9c"
+      "records": 1132,
+      "bytes": 1239772,
+      "sha256": "ea82b8004a93023a91ccb13fd3b8369a4f1f3b1385bc3cfd6c85301686373e5a"
     },
     "data/persoana-fizica.json": {
-      "records": 587,
-      "bytes": 675222,
-      "sha256": "92d54c43ad2576ed67ec8a388c288c0982ffd0651576ccd65252caa926a27af4"
+      "records": 699,
+      "bytes": 772694,
+      "sha256": "d1541ff561e5c882305a23ec791489982e65f3c939735f943d30dc2c794afd95"
     },
     "data/persoana-juridica.json": {
       "records": 433,
-      "bytes": 474915,
-      "sha256": "e832875ae4eaf277efa73298dc4f1001753054b8d4bfceac26d8d0ff1dc4d863"
+      "bytes": 467264,
+      "sha256": "d96c1b90655c8d839eb875d76f6ca0bdd279b5b47b7c8d9abf56143abcf0cfa7"
     }
   }
 }
