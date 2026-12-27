@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Romanian bank deposits",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_update",
+    "country",
+    "customer_types",
+    "rate_basis",
+    "count",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
+    },
+    "last_update": {
+      "type": "string",
+      "description": "UTC time of the collection from the bank sites, ISO 8601.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "country": {
+      "const": "RO"
+    },
+    "customer_types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "persoana_fizica",
+          "persoana_juridica"
+        ]
+      },
+      "minItems": 1
+    },
+    "rate_basis": {
+      "const": "gross_annual_percent"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "offer_id",
+          "bank_id",
+          "bank_name",
+          "customer_type",
+          "product_type",
+          "product_name",
+          "currency",
+          "rate_percent",
+          "term",
+          "term_type",
+          "term_value",
+          "term_unit",
+          "balance_band",
+          "conditions",
+          "valid_from",
+          "valid_until",
+          "details",
+          "source_url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique ID of the record in one release: offer_id and term.",
+            "pattern": "^[0-9a-f]{16}:[A-Z0-9-]+$"
+          },
+          "offer_id": {
+            "type": "string",
+            "description": "Groups the terms of one offer.",
+            "pattern": "^[0-9a-f]{16}$"
+          },
+          "bank_id": {
+            "type": "string",
+            "description": "Stable bank key.",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "bank_name": {
+            "type": "string",
+            "description": "Bank name."
+          },
+          "customer_type": {
+            "enum": [
+              "persoana_fizica",
+              "persoana_juridica"
+            ],
+            "description": "persoana_fizica = individuals, persoana_juridica = companies."
+          },
+          "product_type": {
+            "enum": [
+              "term",
+              "savings"
+            ],
+            "description": "term = term deposit, savings = savings account."
+          },
+          "product_name": {
+            "type": "string",
+            "description": "Product name from the bank, in Romanian."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code.",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "rate_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Gross nominal annual rate in percent. 4.25 means 4.25% a year."
+          },
+          "term": {
+            "type": "string",
+            "description": "Term code: 3M, 90D, 1W, 6M-12M, ON, FLEX or UNSPECIFIED.",
+            "pattern": "^[A-Z0-9-]+$"
+          },
+          "term_type": {
+            "enum": [
+              "fixed",
+              "range",
+              "overnight",
+              "flexible",
+              "unspecified"
+            ],
+            "description": "Kind of term."
+          },
+          "term_value": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Length of a fixed term. Null for the other term types."
+          },
+          "term_unit": {
+            "enum": [
+              "day",
+              "week",
+              "month",
+              null
+            ],
+            "description": "Unit of term_value."
+          },
+          "balance_band": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Balance tier as the bank prints it."
+          },
+          "conditions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Conditions from the bank, in Romanian."
+          },
+          "valid_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First day of the offer, YYYY-MM-DD."
+          },
+          "valid_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Last day of the offer, YYYY-MM-DD. This is not the maturity date."
+          },
+          "details": {
+            "type": "object",
+            "description": "Short English notes. Null means not confirmed.",
+            "additionalProperties": false,
+            "required": [
+              "eligibility",
+              "channel",
+              "amount",
+              "rate_type",
+              "payout",
+              "top_ups",
+              "withdrawal",
+              "renewal",
+              "fees"
+            ],
+            "properties": {
+              "eligibility": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Who can open the product."
+              },
+              "channel": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "How to open the product."
+              },
+              "amount": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Minimum, maximum or balance rules."
+              },
+              "rate_type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Fixed, variable or promotional rate."
+              },
+              "payout": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "When the bank pays the interest."
+              },
+              "top_ups": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Rules for additional deposits."
+              },
+              "withdrawal": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Rules for withdrawal and early closure."
+              },
+              "renewal": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "What happens at maturity."
+              },
+              "fees": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Fees. Null does not mean free."
+              }
+            }
+          },
+          "source_url": {
+            "type": "string",
+            "description": "Bank page or document with the rate.",
+            "pattern": "^https?://"
+          }
+        }
+      }
+    }
+  }
+}

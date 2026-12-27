@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "last_update": "2026-12-16T16:46:27Z",
+  "records": {
+    "total": 1284,
+    "persoana_fizica": 826,
+    "persoana_juridica": 458
+  },
+  "banks": [
+    "BCR",
+    "Banca Transilvania",
+    "CEC Bank",
+    "Eximbank",
+    "Garanti BBVA",
+    "ING",
+    "Intesa Sanpaolo Bank",
+    "Libra Bank",
+    "Patria Bank",
+    "ProCredit Bank",
+    "Raiffeisen Bank",
+    "Salt Bank",
+    "TechVentures Bank",
+    "UniCredit",
+    "Vista Bank"
+  ],
+  "currencies": [
+    "CAD",
+    "CHF",
+    "EUR",
+    "GBP",
+    "HUF",
+    "JPY",
+    "NOK",
+    "PLN",
+    "RON",
+    "SEK",
+    "TRY",
+    "USD"
+  ],
+  "files": {
+    "data/deposits.json": {
+      "records": 1284,
+      "bytes": 1414584,
+      "sha256": "8840fb2c3ab17fe086618886b686f4df856b8955765fdcd73b17721bf2eb0c9b"
+    },
+    "data/persoana-fizica.json": {
+      "records": 826,
+      "bytes": 927888,
+      "sha256": "73e30fd133d793bbbd637d030e8b1d9bfe761829f2d766bdd5805fa3852791e7"
+    },
+    "data/persoana-juridica.json": {
+      "records": 458,
+      "bytes": 486882,
+      "sha256": "e859e0602e9084fda46a252ed5eba4a48ee7c9e7122b6bf7e20ba31060a87306"
+    }
+  }
+}
