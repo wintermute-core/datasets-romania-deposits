@@ -16,6 +16,14 @@ The dataset has the same format for individuals (persoana fizica) and companies 
 
 The files always contain the current data. The git history contains the earlier releases.
 
+## Google Sheet
+
+The same data is in a read-only [Google Sheet](https://docs.google.com/spreadsheets/d/1lDjWXxs1I3VB9hqQYSlKfF3o0isQEnlrdOkGGAAlC7s/edit?usp=sharing), with filters and a tab of the best rates.
+It gets the same weekly update. To change or sort the data, select **File > Make a copy**. A copy does not update.
+
+CSV download: [individuals](https://docs.google.com/spreadsheets/d/1lDjWXxs1I3VB9hqQYSlKfF3o0isQEnlrdOkGGAAlC7s/export?format=csv&gid=2), [companies](https://docs.google.com/spreadsheets/d/1lDjWXxs1I3VB9hqQYSlKfF3o0isQEnlrdOkGGAAlC7s/export?format=csv&gid=3),
+[best rates](https://docs.google.com/spreadsheets/d/1lDjWXxs1I3VB9hqQYSlKfF3o0isQEnlrdOkGGAAlC7s/export?format=csv&gid=1).
+
 ## Use the data
 
 Base URL: `https://raw.githubusercontent.com/wintermute-core/datasets-romania-deposits/master/`
