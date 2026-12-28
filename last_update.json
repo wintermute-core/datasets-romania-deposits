@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "last_update": "2026-12-27T05:07:58Z",
+  "last_update": "2026-12-28T05:54:32Z",
   "records": {
-    "total": 1132,
-    "persoana_fizica": 699,
-    "persoana_juridica": 433
+    "total": 1148,
+    "persoana_fizica": 709,
+    "persoana_juridica": 439
   },
   "banks": [
     "BCR",
@@ -38,19 +38,19 @@
   ],
   "files": {
     "data/deposits.json": {
-      "records": 1132,
-      "bytes": 1239772,
-      "sha256": "ea82b8004a93023a91ccb13fd3b8369a4f1f3b1385bc3cfd6c85301686373e5a"
+      "records": 1148,
+      "bytes": 1266351,
+      "sha256": "a91f7b98dcdd164885cd6a9ee1e2f9b127903c1bee6457a545c40ffd8e0d95fa"
     },
     "data/persoana-fizica.json": {
-      "records": 699,
-      "bytes": 772694,
-      "sha256": "d1541ff561e5c882305a23ec791489982e65f3c939735f943d30dc2c794afd95"
+      "records": 709,
+      "bytes": 792957,
+      "sha256": "7581b47f59527edceb803e814ef7faf56e4f09e4d9e8e3c7fc1ae5dc08607aaa"
     },
     "data/persoana-juridica.json": {
-      "records": 433,
-      "bytes": 467264,
-      "sha256": "d96c1b90655c8d839eb875d76f6ca0bdd279b5b47b7c8d9abf56143abcf0cfa7"
+      "records": 439,
+      "bytes": 473580,
+      "sha256": "3c0f0af820933d6dc2a974f16761a6d0372b80c41e0daae785e31d98eef1db16"
     }
   }
 }
