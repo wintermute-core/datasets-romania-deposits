@@ -129,11 +129,11 @@ document does not state the term) or `range` (the limits are in `conditions`).
 The rates come from the public web pages and documents of the banks. Software reads them, and language models help to extract the rates and the notes.
 Errors are possible. This is not an official source, an offer or financial advice. Confirm each rate at `source_url` before you use it.
 
-## License
+## Disclaimer
 
 This dataset is for information only. We do not guarantee anything: the data can be wrong, incomplete or out of date.
 You use it at your own risk.
 
 ## Contact
 
-Wintermute Core: [datasets@wintermutecore.com](mailto:datasets@wintermutecore.com)
+For questions, write to [datasets@wintermutecore.com](mailto:datasets@wintermutecore.com).
